@@ -1,10 +1,10 @@
 import Link from "next/link";
 import PixelTracker from "./components/PixelTracker";
 import PropertyImage from "./components/PropertyImage";
-import WhatsAppButton from "./components/WhatsAppButton";
+import BookButton from "./components/BookButton";
+import NusaNovaWidget from "./components/NusaNovaWidget";
 import {
   AIRBNB_URL,
-  DIRECT_BOOKING_URL,
   WHATSAPP_URL,
   sharedSpaces,
   suites,
@@ -26,14 +26,9 @@ export default function Home() {
           <a href="#suites">Suites</a>
           <a href="#spaces">Spaces</a>
           <Link href="/gallery">Gallery</Link>
-          <a
-            href={DIRECT_BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button button-gold nav-book"
-          >
+          <BookButton className="button button-gold nav-book">
             Book the villa
-          </a>
+          </BookButton>
         </div>
       </nav>
 
@@ -73,14 +68,7 @@ export default function Home() {
               >
                 View on Airbnb
               </a>
-              <a
-                href={DIRECT_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-gold"
-              >
-                Book direct
-              </a>
+              <BookButton className="button button-gold">Book direct</BookButton>
             </div>
           </div>
           <a className="hero-scroll" href="#villa" aria-label="Explore the villa">
@@ -259,14 +247,7 @@ export default function Home() {
             <p>Pererenan, Bali</p>
             <h2>Your private base for the next chapter.</h2>
             <div className="hero-actions">
-              <a
-                href={DIRECT_BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-gold"
-              >
-                Book direct
-              </a>
+              <BookButton className="button button-gold">Book direct</BookButton>
               <a
                 href={AIRBNB_URL}
                 target="_blank"
@@ -304,7 +285,7 @@ export default function Home() {
         <p className="footer-copy">© 2026 Zeno Arete · Pererenan, Bali</p>
       </footer>
 
-      <WhatsAppButton />
+      <NusaNovaWidget />
     </>
   );
 }

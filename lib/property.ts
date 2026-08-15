@@ -1,7 +1,7 @@
 export const AIRBNB_URL =
   "https://www.airbnb.com/rooms/1409091642899578717";
-export const DIRECT_BOOKING_URL =
-  "https://app-apac.thebookingbutton.com/properties/villazenoaretedirect";
+// Direct booking is the Nusa Nova widget now — see app/components/BookButton.
+// The old thebookingbutton property is no longer linked from this site.
 export const WHATSAPP_URL =
   "https://wa.me/628113807533?text=Hello%20Nusa%20Nova%2C%20I%27d%20like%20to%20enquire%20about%20Villa%20Zeno%20Arete.";
 

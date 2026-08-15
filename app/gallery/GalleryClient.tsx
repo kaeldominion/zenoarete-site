@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
+import BookButton from "../components/BookButton";
 import "./gallery.css";
 
 interface Photo {
@@ -146,7 +147,7 @@ export default function GalleryClient() {
         <div className="gallery-nav-links">
           <Link href="/">Home</Link>
           <Link href="/gallery" className="active">Gallery</Link>
-          <a href="https://app-apac.thebookingbutton.com/properties/villazenoaretedirect" target="_blank" rel="noopener" className="btn btn-fill">Book Now</a>
+          <BookButton className="btn btn-fill">Book Now</BookButton>
         </div>
       </nav>
 
