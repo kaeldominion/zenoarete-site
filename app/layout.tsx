@@ -56,6 +56,8 @@ export const metadata: Metadata = {
 const lodgingJsonLd = {
   "@context": "https://schema.org",
   "@type": "VacationRental",
+  "@id": "https://www.zenoarete.com/#villa",
+  identifier: "villa-zeno-arete",
   name: "Villa Zeno Arete",
   url: "https://www.zenoarete.com/",
   description:
@@ -63,17 +65,19 @@ const lodgingJsonLd = {
   image: "https://www.zenoarete.com/images/airbnb/photo-034-1440.webp",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Tumbak Bayuh",
     addressLocality: "Pererenan",
+    postalCode: "80351",
     addressRegion: "Bali",
     addressCountry: "ID",
   },
-  geo: { "@type": "GeoCoordinates", latitude: -8.6211, longitude: 115.1392 },
+  geo: { "@type": "GeoCoordinates", latitude: -8.6204246, longitude: 115.1389684 },
   containsPlace: {
     "@type": "Accommodation",
     additionalType: "EntirePlace",
     numberOfBedrooms: 6,
     numberOfBathroomsTotal: 7,
-    occupancy: { "@type": "QuantitativeValue", maxValue: 12 },
+    occupancy: { "@type": "QuantitativeValue", value: 12 },
   },
   amenityFeature: ["Private pool", "Gym", "Sauna", "Ice bath", "Jacuzzi", "Cinema"].map((name) => ({
     "@type": "LocationFeatureSpecification",
