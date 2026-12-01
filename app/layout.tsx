@@ -16,7 +16,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zenoarete.com"),
+  metadataBase: new URL("https://www.zenoarete.com"),
+  alternates: { canonical: "/" },
   title: "Zeno Arete | Six-Suite Private Villa in Pererenan, Bali",
   description:
     "A 1,400 m² private villa with six named king suites, two pools, gym, sauna, ice bath, jacuzzi, cinema and full-time staff in Pererenan, Bali.",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Six named suites, two pools, private gym, complete recovery facilities and full-time staff in a 1,400 m² Pererenan residence.",
     type: "website",
-    url: "https://zenoarete.com",
+    url: "https://www.zenoarete.com/",
     images: [
       {
         url: "/images/airbnb/photo-034-1440.webp",
@@ -49,6 +50,37 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
     shortcut: "/favicon.ico",
   },
+};
+
+// Structured data so Google can show the villa as a vacation rental.
+const lodgingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  name: "Villa Zeno Arete",
+  url: "https://www.zenoarete.com/",
+  description:
+    "A 1,400 m² private villa with six king suites, two pools, gym, sauna, ice bath, jacuzzi, cinema and full-time staff in Pererenan, Bali.",
+  image: "https://www.zenoarete.com/images/airbnb/photo-034-1440.webp",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pererenan",
+    addressRegion: "Bali",
+    addressCountry: "ID",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: -8.6211, longitude: 115.1392 },
+  containsPlace: {
+    "@type": "Accommodation",
+    additionalType: "EntirePlace",
+    numberOfBedrooms: 6,
+    numberOfBathroomsTotal: 7,
+    occupancy: { "@type": "QuantitativeValue", maxValue: 12 },
+  },
+  amenityFeature: ["Private pool", "Gym", "Sauna", "Ice bath", "Jacuzzi", "Cinema"].map((name) => ({
+    "@type": "LocationFeatureSpecification",
+    name,
+    value: true,
+  })),
+  sameAs: ["https://instagram.com/villazenoarete"],
 };
 
 export default function RootLayout({
@@ -83,6 +115,10 @@ export default function RootLayout({
         </noscript>
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd) }}
+        />
         {children}
         <Script
           defer
